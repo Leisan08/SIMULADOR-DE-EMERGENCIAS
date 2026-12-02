@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="SimuladorEmergencias" default="run" basedir=".">
+    <description>Proyecto Java Swing - Simulador de emergencias</description>
+    <property file="nbproject/project.properties"/>
+    <target name="clean"><delete dir="${build.dir}"/><delete dir="${dist.dir}"/></target>
+    <target name="compile">
+        <mkdir dir="${build.classes.dir}"/>
+        <javac srcdir="${src.dir}" destdir="${build.classes.dir}" source="${javac.source}" target="${javac.target}" includeantruntime="false" encoding="UTF-8">
+            <include name="**/*.java"/>
+        </javac>
+        <copy todir="${build.classes.dir}"><fileset dir="${src.dir}" includes="**/*.form"/></copy>
+    </target>
+    <target name="run" depends="compile">
+        <java classname="${main.class}" fork="true"><classpath><pathelement location="${build.classes.dir}"/></classpath></java>
+    </target>
+    <target name="jar" depends="compile">
+        <mkdir dir="${dist.dir}"/>
+        <jar destfile="${dist.jar}" manifest="${manifest.file}" basedir="${build.classes.dir}"/>
+    </target>
+</project>
